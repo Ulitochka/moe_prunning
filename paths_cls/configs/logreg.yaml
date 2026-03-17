@@ -1,0 +1,32 @@
+
+random_seed: 42
+
+data_config:
+  feature_column: topk_expert_ids
+  label_column: word_deprel
+  context_window: 2
+
+pipeline_config:
+  use_standard_scaler: false
+
+model_config:
+  model_type: logreg
+  C: 1.0
+  solver: lbfgs
+  max_iter: 1000
+  verbose: 1
+  class_weight: balanced
+  random_state: 42
+  l1_ratio: 0  # l1_ratio=0 for penalty='l2', l1_ratio=1 for penalty='l1' and l1_ratio set to any float between 0 and 1 for 'penalty='elasticnet'.
+
+metrics_config:
+  digits: 4
+  zero_division: 0
+
+output_config:
+  model_filename: logistic_regression.joblib
+  report_filename: classification_report.txt
+  report_json_filename: classification_report.json
+  confusion_matrix_filename: confusion_matrix_test.png
+  predictions_filename: test_predictions.csv
+

@@ -1,0 +1,33 @@
+random_seed: 42
+
+data_config:
+  feature_column: topk_expert_ids
+  label_column: word_upos
+  context_window: 2
+
+pipeline_config:
+  use_standard_scaler: false
+
+model_config:
+  model_type: random_forest
+  n_estimators: 100
+  criterion: gini
+  max_depth: null
+  min_samples_split: 2
+  min_samples_leaf: 1
+  max_features: sqrt
+  class_weight: balanced
+  n_jobs: -1
+  random_state: 42
+  verbose: 1
+
+metrics_config:
+  digits: 4
+  zero_division: 0
+
+output_config:
+  model_filename: random_forest.joblib
+  report_filename: classification_report.txt
+  report_json_filename: classification_report.json
+  confusion_matrix_filename: confusion_matrix_test.png
+  predictions_filename: test_predictions.csv
