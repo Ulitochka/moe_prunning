@@ -69,6 +69,17 @@
 
 Добавить скрипт бенчмарка и компактный кэш признаков, затем сделать небольшой прототип MLX для одного дерева. По его результатам решить, оправдан ли перенос всего леса.
 
+## Состояние выполнения на 2026-12-11
+
+| Этап | Статус | Отчёт |
+| --- | --- | --- |
+| 1. Исходная точка | Выполнен | `benchmarks/STAGE1_REPORT.md` |
+| 2. Подготовка данных | Выполнен | `benchmarks/STAGE2_REPORT.md` |
+| 3. Create ML | Подготовлен, запуск ожидает принятия лицензии Xcode | `benchmarks/STAGE3_REPORT.md` |
+| 4. GPU обучение MLX | Прототип и полные замеры выполнены | `benchmarks/STAGE4_REPORT.md` |
+| 5. GPU инференс | Выполнен для экспериментальной MLX модели; Core ML ожидает этап 3 | `benchmarks/STAGE5_REPORT.md` |
+| 6. Решение | Принято по доступным замерам | `benchmarks/STAGE6_REPORT.md` |
+
 ## Документация
 
 - [Параметры MLRandomForestClassifier](https://developer.apple.com/documentation/createml/mlrandomforestclassifier/modelparameters-swift.struct)
