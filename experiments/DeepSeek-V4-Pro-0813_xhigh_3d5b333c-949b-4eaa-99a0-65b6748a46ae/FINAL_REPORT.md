@@ -361,7 +361,7 @@ Baseline воспроизведён точно.
 
 ### Схема процесса
 
-![schema](schema_feature_reduction.png)
+![schema](figures/schema_feature_reduction.png)
 
 От полного маршрута MoE к минимальному набору признаков:
 
@@ -372,7 +372,7 @@ Baseline воспроизведён точно.
 
 ### Визуализация важности слоёв
 
-![layer_importance](layer_importance.png)
+![layer_importance](figures/layer_importance.png)
 
 Слева — качество при использовании одного слоя в top-4 (4 эксперта) представлении,
 справа — в top-1 (1 эксперт).
