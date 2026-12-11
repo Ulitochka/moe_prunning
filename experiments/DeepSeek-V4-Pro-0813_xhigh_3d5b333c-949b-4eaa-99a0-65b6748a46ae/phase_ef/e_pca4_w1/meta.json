@@ -1,0 +1,8 @@
+{
+  "variant": "PCA 4 dims, window=1",
+  "feature_dim": 12,
+  "elapsed_sec": 91.6,
+  "accuracy": 0.502599774263503,
+  "macro_f1": 0.32029621474906117,
+  "weighted_f1": 0.46222369016788534
+}

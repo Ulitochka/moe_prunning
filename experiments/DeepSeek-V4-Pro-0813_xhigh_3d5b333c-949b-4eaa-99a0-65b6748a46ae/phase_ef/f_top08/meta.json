@@ -1,0 +1,8 @@
+{
+  "variant": "RF importance top-8 (full 480)",
+  "feature_dim": 8,
+  "elapsed_sec": 17.4,
+  "accuracy": 0.7724817064664629,
+  "macro_f1": 0.705203108793632,
+  "weighted_f1": 0.7715619289745441
+}

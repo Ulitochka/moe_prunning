@@ -1,0 +1,8 @@
+{
+  "variant": "RandomProjection 3 dims, window=1",
+  "feature_dim": 9,
+  "elapsed_sec": 109.7,
+  "accuracy": 0.3416483837013176,
+  "macro_f1": 0.18094457592445373,
+  "weighted_f1": 0.27933140919673594
+}
