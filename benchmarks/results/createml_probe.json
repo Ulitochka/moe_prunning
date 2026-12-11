@@ -1,0 +1,57 @@
+{
+  "hardware": "Apple M1 Max, 32 GB",
+  "xcode": "27.2",
+  "input": {
+    "train_rows": 5000,
+    "test_rows": 1000,
+    "feature_dim": 480
+  },
+  "create_ml": {
+    "parameters": {
+      "max_depth": 12,
+      "row_subsample": 0.8,
+      "column_subsample": 0.05,
+      "random_seed": 42
+    },
+    "one_iteration": {
+      "load_seconds": 0.288973,
+      "fit_seconds": 5.884678,
+      "evaluate_seconds": 0.122003,
+      "save_seconds": 1.861368,
+      "accuracy": 0.414,
+      "model_bytes": 1555764
+    },
+    "five_iterations": {
+      "load_seconds": 0.362711,
+      "fit_seconds": 49.807951,
+      "evaluate_seconds": 0.171288,
+      "save_seconds": 33.311134,
+      "accuracy": 0.449,
+      "macro_f1": 0.15031740907547333,
+      "model_bytes": 7000839
+    },
+    "hundred_iterations": {
+      "status": "interrupted_after_more_than_six_minutes_on_5000_rows"
+    }
+  },
+  "sklearn_approximation": {
+    "one_tree_fit_seconds": 0.039054,
+    "one_tree_accuracy": 0.248,
+    "five_trees_fit_seconds": 0.044155,
+    "five_trees_accuracy": 0.335,
+    "five_trees_macro_f1": 0.09210100805085408
+  },
+  "core_ml_five_iteration_inference": {
+    "rows": 1000,
+    "all_seconds": 0.271085,
+    "cpu_only_seconds": 0.272122,
+    "accuracy": 0.449,
+    "macro_f1": 0.15031740907547333
+  },
+  "profiling": {
+    "training_process_cpu_percent_observed": 99.0,
+    "metal_command_submissions_from_training_process_in_ten_seconds": 0,
+    "metal_command_submissions_from_inference_process_in_recorded_run": 0,
+    "ane_intervals_in_core_ml_trace": 0
+  }
+}

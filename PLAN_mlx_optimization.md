@@ -75,9 +75,9 @@
 | --- | --- | --- |
 | 1. Исходная точка | Выполнен | `benchmarks/STAGE1_REPORT.md` |
 | 2. Подготовка данных | Выполнен | `benchmarks/STAGE2_REPORT.md` |
-| 3. Create ML | Подготовлен, запуск ожидает принятия лицензии Xcode | `benchmarks/STAGE3_REPORT.md` |
+| 3. Create ML | Проверен на малой выборке; GPU обучение не наблюдалось, полный прогон отклонён по времени | `benchmarks/STAGE3_REPORT.md` |
 | 4. GPU обучение MLX | Прототип и полные замеры выполнены | `benchmarks/STAGE4_REPORT.md` |
-| 5. GPU инференс | Выполнен для экспериментальной MLX модели; Core ML ожидает этап 3 | `benchmarks/STAGE5_REPORT.md` |
+| 5. GPU инференс | Выполнен для экспериментальной MLX модели; Core ML проверен на малой модели Create ML | `benchmarks/STAGE5_REPORT.md` |
 | 6. Решение | Принято по доступным замерам | `benchmarks/STAGE6_REPORT.md` |
 
 ## Документация
