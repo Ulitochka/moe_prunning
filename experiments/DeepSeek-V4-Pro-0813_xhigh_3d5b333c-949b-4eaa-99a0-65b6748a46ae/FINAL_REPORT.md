@@ -71,7 +71,7 @@
 
 ## 4. Фаза A — воспроизведение baseline и послойный скан (top-4)
 
-![phase_a_layers](figures/phase_a_layers.png)
+![phase_a_layers](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/phase_a_layers.png)
 
 
 ### A0. Воспроизведение baseline
@@ -123,7 +123,7 @@ Baseline воспроизведён точно.
 
 ## 5. Фаза B — сокращение числа экспертов на слой (top-k)
 
-![phase_b_topk](figures/phase_b_topk.png)
+![phase_b_topk](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/phase_b_topk.png)
 
 
 Используются все 24 слоя, но берётся только `k` лучших экспертов на слой.
@@ -145,7 +145,7 @@ Baseline воспроизведён точно.
 
 ## 6. Фаза C — отбор слоёв на top-1 (1 эксперт) признаках
 
-![phase_c_cumulative](figures/phase_c_cumulative.png)
+![phase_c_cumulative](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/phase_c_cumulative.png)
 
 
 ### C1. Один слой отдельно (top-1, 1 эксперт, 5 признаков)
@@ -205,7 +205,7 @@ Baseline воспроизведён точно.
 
 ## 7. Фаза D — сокращение контекстного окна (top-1, 1 эксперт, все 24 слоя)
 
-![phase_d_window](figures/phase_d_window.png)
+![phase_d_window](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/phase_d_window.png)
 
 
 | вариант | число признаков | accuracy | macro-F1 | weighted-F1 |
@@ -226,7 +226,7 @@ Baseline воспроизведён точно.
 
 ## 8. Фаза G — совместная минимизация (top-1 (1 эксперт) × отбор слоёв × окно)
 
-![phase_g_pareto](figures/phase_g_pareto.png)
+![phase_g_pareto](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/phase_g_pareto.png)
 
 
 Для отобранных наборов слоёв из фазы C проверяются два окна:
@@ -348,7 +348,7 @@ Baseline воспроизведён точно.
 
 ### Схема по слоям: полная модель против трёх сжатых вариантов
 
-![schema_layers_variants](figures/schema_layers_variants.png)
+![schema_layers_variants](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/schema_layers_variants.png)
 
 На фоне 24 routed-слоёв модели показано, какие слои и эксперты используются в каждом варианте:
 
@@ -361,7 +361,7 @@ Baseline воспроизведён точно.
 
 ### Схема процесса
 
-![schema](figures/schema_feature_reduction.png)
+![schema](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/schema_feature_reduction.png)
 
 От полного маршрута MoE к минимальному набору признаков:
 
@@ -372,7 +372,7 @@ Baseline воспроизведён точно.
 
 ### Визуализация важности слоёв
 
-![layer_importance](figures/layer_importance.png)
+![layer_importance](/Users/mikhail_d/projects/moe_prunning/experiments/DeepSeek-V4-Pro-0813_xhigh_3d5b333c-949b-4eaa-99a0-65b6748a46ae/figures/layer_importance.png)
 
 Слева — качество при использовании одного слоя в top-4 (4 эксперта) представлении,
 справа — в top-1 (1 эксперт).
