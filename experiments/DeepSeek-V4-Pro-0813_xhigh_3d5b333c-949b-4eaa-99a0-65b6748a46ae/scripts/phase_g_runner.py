@@ -8,7 +8,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(os.path.dirname(BASE), "pos", "2026_03_15-07_54_0818173868_Qwen_Qwen1.5-MoE-A2.7B")
 TRAIN_CSV = os.path.join(DATA_DIR, "word_routes_train.csv")
 TEST_CSV = os.path.join(DATA_DIR, "word_routes_test.csv")
@@ -68,7 +68,7 @@ def build_context(x, meta, window=2):
 
 def parse_layer_sets():
     sets = {}
-    with open(os.path.join(BASE, "phase_c_cumulative_summary.csv")) as f:
+    with open(os.path.join(BASE, "summaries", "phase_c_cumulative_summary.csv")) as f:
         for row in csv.DictReader(f):
             k = int(row["num_layers"])
             layers = [int(v) - 1 for v in row["layers"].split(",")]
@@ -129,7 +129,7 @@ def main():
             acc, mf1, wf1 = run(dirname, X_train_5[:, cols], X_test_5[:, cols], y_train, y_test, desc)
             summary.append((dirname, desc, X_train_5[:, cols].shape[1], acc, mf1, wf1))
 
-    with open(os.path.join(BASE, "phase_g_summary.csv"), "w", newline="") as f:
+    with open(os.path.join(BASE, "summaries", "phase_g_summary.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["variant", "description", "feature_dim", "accuracy", "macro_f1", "weighted_f1"])
         for r in summary:

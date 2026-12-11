@@ -10,7 +10,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
 
 # ---- paths ----
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(os.path.dirname(BASE), "pos", "2026_03_15-07_54_0818173868_Qwen_Qwen1.5-MoE-A2.7B")
 TRAIN_CSV = os.path.join(DATA_DIR, "word_routes_train.csv")
 TEST_CSV = os.path.join(DATA_DIR, "word_routes_test.csv")
@@ -128,7 +128,7 @@ def main():
     model = RandomForestClassifier(**RF_KWARGS)
     model.fit(X_train_full, y_train)
     y_pred = model.predict(X_test_full)
-    out_dir = os.path.join(BASE, "baseline")
+    out_dir = os.path.join(BASE, "phase_a", "baseline")
     acc, mf1, wf1 = save_report(out_dir, y_test, y_pred, X_train_full.shape[1], time.time() - t0)
     summary_rows.append(("baseline", "no", "all", X_train_full.shape[1], acc, mf1, wf1))
 
@@ -145,11 +145,11 @@ def main():
         model = RandomForestClassifier(**RF_KWARGS)
         model.fit(X_train, y_train)
         y_pred = model.predict(X_test)
-        out_dir = os.path.join(BASE, "layer_only", f"layer_{layer:02d}")
+        out_dir = os.path.join(BASE, "phase_a", "layer_only", f"layer_{layer:02d}")
         acc, mf1, wf1 = save_report(out_dir, y_test, y_pred, X_train.shape[1], time.time() - t0)
         summary_rows.append((f"layer_{layer:02d}", "single_layer", layer + 1, X_train.shape[1], acc, mf1, wf1))
         # incremental summary
-        with open(os.path.join(BASE, "phase_a_summary.csv"), "w", newline="") as f:
+        with open(os.path.join(BASE, "summaries", "phase_a_summary.csv"), "w", newline="") as f:
             wcsv = csv.writer(f)
             wcsv.writerow(["run", "variant", "layer", "feature_dim", "accuracy", "macro_f1", "weighted_f1"])
             for r in summary_rows:

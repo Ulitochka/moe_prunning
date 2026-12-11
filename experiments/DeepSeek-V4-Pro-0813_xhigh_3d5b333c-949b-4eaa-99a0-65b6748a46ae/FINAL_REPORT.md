@@ -382,20 +382,20 @@ Baseline воспроизведён точно.
 
 Все запуски выполнены скриптами в каталоге эксперимента:
 
-- `phase_a_runner.py` — baseline + послойный скан top-4;
-- `phase_b_runner.py` — top-k экспертов;
-- `phase_c_runner.py` — отбор слоёв top-1;
-- `phase_d_runner.py` — контекстные окна;
-- `phase_g_runner.py` — совместная минимизация;
-- `phase_ef_runner.py`, `phase_f_min_runner.py` — кодирования и отбор признаков.
+- `scripts/phase_a_runner.py` — baseline + послойный скан top-4;
+- `scripts/phase_b_runner.py` — top-k экспертов;
+- `scripts/phase_c_runner.py` — отбор слоёв top-1;
+- `scripts/phase_d_runner.py` — контекстные окна;
+- `scripts/phase_g_runner.py` — совместная минимизация;
+- `scripts/phase_ef_runner.py`, `scripts/phase_f_min_runner.py` — кодирования и отбор признаков.
 
 Фиксированы `random_state=42`, гиперпараметры RF не менялись. Метрики каждого запуска
 сохранены в `phase_*/.../classification_report.{txt,json}` и `meta.json`.
 
-Сводные таблицы: `phase_a_summary.csv`, `phase_b_summary.csv`, `phase_c_single_summary.csv`,
-`phase_c_cumulative_summary.csv`, `phase_d_summary.csv`, `phase_g_summary.csv`, `phase_ef_summary.csv`.
+Сводные таблицы: `summaries/phase_a_summary.csv`, `summaries/phase_b_summary.csv`, `summaries/phase_c_single_summary.csv`,
+`summaries/phase_c_cumulative_summary.csv`, `summaries/phase_d_summary.csv`, `summaries/phase_g_summary.csv`, `summaries/phase_ef_summary.csv`.
 
-Ранжирование важности: `f_importance_order.npy`.
+Ранжирование важности: `summaries/f_importance_order.npy`.
 
 ---
 

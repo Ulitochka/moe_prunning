@@ -3,7 +3,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(os.path.dirname(BASE), "pos", "2026_03_15-07_54_0818173868_Qwen_Qwen1.5-MoE-A2.7B")
 TRAIN_CSV = os.path.join(DATA_DIR, "word_routes_train.csv")
 TEST_CSV = os.path.join(DATA_DIR, "word_routes_test.csv")
@@ -62,7 +62,7 @@ def main():
     print("Fitting baseline RF for importances...", flush=True)
     rf=RandomForestClassifier(**RF_KWARGS); rf.fit(Xtr,y_train)
     order=np.argsort(rf.feature_importances_)[::-1]
-    np.save(os.path.join(BASE,"f_importance_order.npy"), order)
+    np.save(os.path.join(BASE, "summaries", "f_importance_order.npy"), order)
     print("top20 indices:", order[:20].tolist(), flush=True)
     for n in (5,6,7):
         cols=order[:n]
