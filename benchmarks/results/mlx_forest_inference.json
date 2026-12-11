@@ -1,0 +1,55 @@
+{
+  "train_rows": 1204544,
+  "test_rows": 157706,
+  "feature_dim": 480,
+  "trees": 20,
+  "max_depth": 12,
+  "sampling": "uniform_without_replacement",
+  "histogram_exact": true,
+  "mlx_device": "Device(gpu, 0)",
+  "mlx": {
+    "fit_seconds": 33.593772624619305,
+    "predict_seconds": 7.6344333328306675,
+    "gpu_histogram_seconds": 12.33289325144142,
+    "gpu_histogram_calls": 28912,
+    "nodes": [
+      3049,
+      2377,
+      2887,
+      3299,
+      2891,
+      2063,
+      3257,
+      2587,
+      1855,
+      3401,
+      3663,
+      2771,
+      2969,
+      2795,
+      2901,
+      2037,
+      3733,
+      2955,
+      2997,
+      3351
+    ],
+    "accuracy": 0.36339771473501326,
+    "macro_f1": 0.16787926553969432,
+    "gpu_inference": {
+      "test_seconds": 0.05461370851844549,
+      "rows_per_second": 2887663.267670893,
+      "single_row_median_ms": 0.6877291016280651,
+      "cpu_single_row_median_ms": 0.06137462332844734,
+      "max_probability_difference": 1.1897949436789901e-07,
+      "labels_match_cpu": true
+    },
+    "compact_model_bytes": 2955892
+  },
+  "sklearn": {
+    "fit_seconds": 19.275445332750678,
+    "predict_seconds": 0.14188937470316887,
+    "accuracy": 0.3576084613140908,
+    "macro_f1": 0.162775651257711
+  }
+}

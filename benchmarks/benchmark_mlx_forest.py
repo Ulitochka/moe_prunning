@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import statistics
 import time
 from pathlib import Path
 
@@ -48,6 +49,8 @@ def main():
     parser.add_argument("--test-rows", type=int, default=2_000)
     parser.add_argument("--trees", type=int, default=1)
     parser.add_argument("--max-depth", type=int, default=4)
+    parser.add_argument("--benchmark-gpu-inference", action="store_true")
+    parser.add_argument("--compact-model", type=Path)
     args = parser.parse_args()
     check_histogram()
     x_train, y_train = split(args.cache_dir, "train", args.train_rows)
@@ -64,6 +67,37 @@ def main():
     start = time.perf_counter()
     mlx_pred = mlx_model.predict(x_test)
     mlx_predict = time.perf_counter() - start
+    gpu_inference = None
+    if args.benchmark_gpu_inference:
+        mlx_model.predict_proba_gpu(x_test[:1])  # Compile and load the compact model.
+        start = time.perf_counter()
+        gpu_pred = mlx_model.predict_gpu(x_test)
+        gpu_predict_seconds = time.perf_counter() - start
+        cpu_probs = mlx_model.predict_proba(x_test[:min(5000, len(x_test))])
+        gpu_probs = mlx_model.predict_proba_gpu(x_test[:min(5000, len(x_test))])
+        np.testing.assert_allclose(cpu_probs, gpu_probs, atol=1e-5, rtol=1e-5)
+        np.testing.assert_array_equal(mlx_pred, gpu_pred)
+        def median_latency(call):
+            timings = []
+            for _ in range(20):
+                start = time.perf_counter()
+                call()
+                timings.append(time.perf_counter() - start)
+            return statistics.median(timings) * 1000
+        gpu_inference = {
+            "test_seconds": gpu_predict_seconds,
+            "rows_per_second": len(x_test) / gpu_predict_seconds,
+            "single_row_median_ms": median_latency(lambda: mlx_model.predict_gpu(x_test[:1])),
+            "cpu_single_row_median_ms": median_latency(lambda: mlx_model.predict(x_test[:1])),
+            "max_probability_difference": float(np.max(np.abs(cpu_probs - gpu_probs))),
+            "labels_match_cpu": True,
+        }
+    if args.compact_model:
+        args.compact_model.parent.mkdir(parents=True, exist_ok=True)
+        mlx_model.save_compact(args.compact_model)
+        compact_bytes = args.compact_model.stat().st_size
+    else:
+        compact_bytes = None
 
     sklearn_model = RandomForestClassifier(
         n_estimators=args.trees, max_depth=args.max_depth, max_features="sqrt",
@@ -88,6 +122,8 @@ def main():
             "nodes": [len(tree) for tree in mlx_model.trees_],
             "accuracy": accuracy_score(y_test, mlx_pred),
             "macro_f1": f1_score(y_test, mlx_pred, average="macro", zero_division=0),
+            "gpu_inference": gpu_inference,
+            "compact_model_bytes": compact_bytes,
         },
         "sklearn": {
             "fit_seconds": sklearn_fit, "predict_seconds": sklearn_predict,

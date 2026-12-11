@@ -1,0 +1,10 @@
+{
+  "model_bytes": 2955892,
+  "load_seconds": 0.014813458546996117,
+  "test_rows": 157706,
+  "predict_seconds": 0.0560141671448946,
+  "rows_per_second": 2815466.301445742,
+  "single_row_median_ms": 0.4214588552713394,
+  "accuracy": 0.36339771473501326,
+  "macro_f1": 0.16787926553969432
+}
