@@ -1,0 +1,8 @@
+{
+  "window": "w=0",
+  "feature_dim": 24,
+  "elapsed_sec": 31.3,
+  "accuracy": 0.7155846955727747,
+  "macro_f1": 0.6580768625106653,
+  "weighted_f1": 0.7051272296517591
+}
