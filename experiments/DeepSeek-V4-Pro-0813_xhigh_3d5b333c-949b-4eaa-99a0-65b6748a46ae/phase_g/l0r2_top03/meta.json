@@ -1,0 +1,8 @@
+{
+  "variant": "top3 layers, left0_right2",
+  "feature_dim": 9,
+  "elapsed_sec": 26.6,
+  "accuracy": 0.7684679086401278,
+  "macro_f1": 0.6840519743868123,
+  "weighted_f1": 0.7653845232521556
+}

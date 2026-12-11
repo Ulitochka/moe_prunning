@@ -1,0 +1,8 @@
+{
+  "variant": "top10 layers, window1",
+  "feature_dim": 30,
+  "elapsed_sec": 43.7,
+  "accuracy": 0.7901474896326075,
+  "macro_f1": 0.7411783104265267,
+  "weighted_f1": 0.7846534028415804
+}
