@@ -1,0 +1,27 @@
+{
+  "train_rows": 10000,
+  "test_rows": 2000,
+  "feature_dim": 480,
+  "trees": 1,
+  "max_depth": 4,
+  "sampling": "uniform_without_replacement",
+  "histogram_exact": true,
+  "mlx_device": "Device(gpu, 0)",
+  "mlx": {
+    "fit_seconds": 0.13976483326405287,
+    "predict_seconds": 0.0025259582325816154,
+    "gpu_histogram_seconds": 0.12264221161603928,
+    "gpu_histogram_calls": 13,
+    "nodes": [
+      27
+    ],
+    "accuracy": 0.131,
+    "macro_f1": 0.01753774680603949
+  },
+  "sklearn": {
+    "fit_seconds": 0.0488973343744874,
+    "predict_seconds": 0.0009760838001966476,
+    "accuracy": 0.048,
+    "macro_f1": 0.015618609146271613
+  }
+}
