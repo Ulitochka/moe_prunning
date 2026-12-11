@@ -166,7 +166,12 @@ if __name__ == "__main__":
     feature_extractor = ContextFeatureExtractor(context_window=context_window)
 
     if args.feature_cache:
+        # Кэш содержит только сырые ID экспертов и метаданные. Pruning и
+        # контекст применяются при загрузке, поэтому один кэш подходит для
+        # всех экспериментов с разными слоями и размерами окна.
         if args.limit:
+            # --limit исходно ограничивал число строк до фильтрации пустых
+            # значений; срез .npy после фильтрации выбрал бы другие примеры.
             raise ValueError("--limit and --feature_cache cannot be combined")
         train = load_feature_cache(
             args.feature_cache, "train", args.prune_ration, args.layers_position, context_window,
@@ -178,6 +183,8 @@ if __name__ == "__main__":
         )
         x_train, y_train = train["x"], train["y"]
         x_test, y_test = test["x"], test["y"]
+        # Отчёт ниже пишет sample_id/word_idx/word для каждой строки test.
+        # Восстанавливаем ту же структуру из массивов кэша без чтения CSV.
         test_df = [
             {"sample_id": sample_id, "split": "test", "word_idx": word_idx, "word": word}
             for sample_id, word_idx, word in zip(

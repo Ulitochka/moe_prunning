@@ -1,4 +1,9 @@
-"""Measure the existing sklearn Random Forest pipeline without changing its semantics."""
+"""Измерить исходный sklearn пайплайн без изменения его конфигурации.
+
+CSV и числовой кэш используют одну модель и один test. Раздельные времена
+показывают, какая часть выигрыша относится к подготовке данных, а какая — к
+самому обучению. JSON содержит настройки и версии среды для повторного замера.
+"""
 
 import argparse
 import json
@@ -22,6 +27,11 @@ from paths_cls.models import build_random_forest_pipeline
 
 
 class PeakMemory:
+    """Периодически измерять RSS текущего процесса во время полного прогона.
+
+    Это пиковая резидентная память процесса, а не суммарная память системы.
+    Короткие пики между опросами с шагом 50 мс могут остаться незамеченными.
+    """
     def __init__(self):
         self.process = psutil.Process()
         self.peak = 0
@@ -44,6 +54,7 @@ class PeakMemory:
 
 
 def timed(call):
+    """Вернуть результат функции и её прошедшее монотонное время в секундах."""
     start = time.perf_counter()
     value = call()
     return value, time.perf_counter() - start
@@ -73,6 +84,8 @@ def main():
 
     with PeakMemory() as memory:
         if args.feature_cache:
+            # Старый --limit считает сырые CSV строки, включая пропущенные.
+            # Срез готового кэша считал бы уже принятые строки и менял выборку.
             if args.train_limit or args.test_limit:
                 raise ValueError("Row limits cannot be combined with --feature-cache")
             train, train_load = timed(lambda: load_feature_cache(
@@ -87,8 +100,12 @@ def main():
             ))
             x_train, y_train = train["x"], train["y"]
             x_test, y_test = test["x"], test["y"]
-            train_context = test_context = 0.0  # Included in cache load time.
+            # load_feature_cache уже построил контекст; его время входит в
+            # train_load/test_load и не должно учитываться второй раз.
+            train_context = test_context = 0.0
         else:
+            # Это буквальный путь существующего path_cls: разбор CSV, затем
+            # ContextFeatureExtractor для train и test по отдельности.
             (x_train, y_train, train_rows), train_load = timed(
                 lambda: preprocessor.load_xy_from_csv(
                     str(train_csv), data_cfg.feature_column, data_cfg.label_column, args.train_limit
@@ -102,12 +119,15 @@ def main():
             x_train, train_context = timed(lambda: extractor.transform(x_train, train_rows))
             x_test, test_context = timed(lambda: extractor.transform(x_test, test_rows))
 
+        # Конструктор из проекта гарантирует те же гиперпараметры и Pipeline,
+        # что и обычный запуск классификатора, включая class_weight и n_jobs.
         model = build_random_forest_pipeline(cfg.model_config)
         _, fit_seconds = timed(lambda: model.fit(x_train, y_train))
         y_pred, predict_seconds = timed(lambda: model.predict(x_test))
         report = classification_report(y_test, y_pred, output_dict=True, zero_division=0)
 
-        # Warm the prediction path before measuring a single-row request.
+        # Первый вызов может включать разовый прогрев. Отдельно измеряем
+        # одиночный запрос и большой пакет, поскольку их стоимость различна.
         model.predict(x_test[:1])
         latencies = []
         for _ in range(args.latency_repeats):
@@ -116,11 +136,15 @@ def main():
 
         save_seconds = None
         if args.save_model:
+            # Сериализация полного леса даёт очень большой файл. Её время
+            # записываем отдельно, чтобы можно было сравнить прогоны без неё.
             args.save_model.parent.mkdir(parents=True, exist_ok=True)
             _, save_seconds = timed(lambda: joblib.dump(model, args.save_model))
 
         total_seconds = time.perf_counter() - total_start
 
+    # Сохраняем абсолютные пути и размер исходных файлов: одинаковое имя
+    # конфигурации не гарантирует, что два прогона использовали одну выборку.
     result = {
         "backend": "sklearn_random_forest",
         "config": OmegaConf.to_container(cfg, resolve=True),

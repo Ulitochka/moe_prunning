@@ -1,4 +1,8 @@
-"""Measure inference from a saved compact MLX forest without retraining."""
+"""Измерить GPU инференс после повторной загрузки компактной модели.
+
+Так проверяется и сам формат .npz: скорость модели, оставшейся в памяти после
+обучения, не доказывает, что сохранённый артефакт пригоден для использования.
+"""
 
 import argparse
 import json
@@ -19,6 +23,7 @@ def main():
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    # Время загрузки модели отделено от чтения test и компиляции Metal ядра.
     start = time.perf_counter()
     model = MLXForestClassifier.load_compact(args.model)
     load_seconds = time.perf_counter() - start
@@ -27,7 +32,9 @@ def main():
         feature_column="topk_expert_ids", label_column="word_deprel",
     )
     x, y = test["x"], test["y"]
-    model.predict_gpu(x[:1])  # Compile the Metal kernel and warm the model.
+    # Разовый JIT и прогрев не включаем в пропускную способность большого
+    # пакета. Для одиночного запроса ниже измеряем уже прогретый путь.
+    model.predict_gpu(x[:1])
     start = time.perf_counter()
     predictions = model.predict_gpu(x)
     predict_seconds = time.perf_counter() - start

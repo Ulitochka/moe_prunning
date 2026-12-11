@@ -1,4 +1,8 @@
-"""Reusable numeric cache and vectorized context features for path classification."""
+"""Числовой кэш маршрутов и сборка контекста без цикла Python по токенам.
+
+Кэш хранит исходные признаки до pruning и добавления соседей. Поэтому один
+набор .npy подходит для всех вариантов обрезки слоёв и размера окна.
+"""
 
 import csv
 import json
@@ -9,6 +13,7 @@ import numpy as np
 
 
 def _safe_int(value):
+    """Повторяет поведение старого экстрактора: неверный индекс заменяется -1."""
     try:
         return int(value)
     except (TypeError, ValueError):
@@ -16,7 +21,13 @@ def _safe_int(value):
 
 
 def vectorized_context(x, sample_ids, word_indices, window, pad_value=0.0):
-    """Match ContextFeatureExtractor.transform without a Python loop over rows."""
+    """Собрать [левые соседи, токен, правые соседи] как старый экстрактор.
+
+    Сосед учитывается только внутри того же sample_id и при ожидаемом word_idx.
+    Это защищает от перехода через границу предложения и через пропущенный токен.
+    Пустые позиции остаются равными pad_value. Порядок блоков совпадает с
+    ContextFeatureExtractor.transform, что проверено на реальных строках.
+    """
     if x.ndim != 2 or len(sample_ids) != len(x) or len(word_indices) != len(x):
         raise ValueError("Mismatched feature and metadata shapes")
     window = max(0, int(window))
@@ -24,8 +35,12 @@ def vectorized_context(x, sample_ids, word_indices, window, pad_value=0.0):
         return x
 
     count, width = x.shape
+    # Выделяем результат один раз. Для полного набора это большая матрица,
+    # поэтому не создаём её копию для каждого положения в окне.
     out = np.full((count, (2 * window + 1) * width), pad_value, dtype=x.dtype)
     for rel in range(-window, window + 1):
+        # center и neighbor имеют одинаковую длину; rel задаёт смещение
+        # соседа относительно текущей строки, а block — место его признаков.
         block = slice((rel + window) * width, (rel + window + 1) * width)
         if rel == 0:
             out[:, block] = x
@@ -37,11 +52,14 @@ def vectorized_context(x, sample_ids, word_indices, window, pad_value=0.0):
         valid = (sample_ids[center] == sample_ids[neighbor]) & (
             word_indices[neighbor] == word_indices[center] + rel
         )
+        # where исключает недопустимых соседей без промежуточной матрицы
+        # признаков, созданной булевой индексацией.
         np.copyto(out[center, block], x[neighbor], where=valid[:, None])
     return out
 
 
 def _read_split(path, feature_column, label_column, include_words):
+    """Прочитать только строки, которые принял бы исходный CSV препроцессор."""
     features, labels, sample_ids, word_indices, words = [], [], [], [], []
     with path.open("r", encoding="utf-8", newline="") as source:
         reader = csv.DictReader(source)
@@ -55,7 +73,12 @@ def _read_split(path, feature_column, label_column, include_words):
                 continue
             if not raw.startswith("[") or not raw.endswith("]"):
                 raise ValueError(f"Invalid feature list at {path}:{row_number}")
+            # В исходном CSV список хранится строкой вида "[1, 2, 3]".
+            # fromstring разбирает числа сразу в float32 без ast.literal_eval
+            # и создания отдельного Python float для каждого признака.
             values = np.fromstring(raw[1:-1], dtype=np.float32, sep=",")
+            # fromstring может молча остановиться на неверном токене: проверка
+            # количества элементов не даёт принять усечённый вектор.
             if not len(values) or len(values) != raw.count(",") + 1:
                 raise ValueError(f"Invalid numeric features at {path}:{row_number}")
             if width is None:
@@ -70,6 +93,8 @@ def _read_split(path, feature_column, label_column, include_words):
                 words.append(row.get("word", ""))
     if not features:
         raise ValueError(f"No usable rows in {path}")
+    # Слова train не нужны классификатору. Пустой массив сохраняет единый
+    # формат кэша, не расходуя сотни мегабайт на строковые данные train.
     return {
         "x": np.stack(features),
         "y": np.asarray(labels, dtype=str),
@@ -80,6 +105,7 @@ def _read_split(path, feature_column, label_column, include_words):
 
 
 def build_feature_cache(data_dir, cache_dir, feature_column, label_column):
+    """Создать отдельные .npy для train/test и манифест происхождения данных."""
     build_start = time.perf_counter()
     data_dir, cache_dir = Path(data_dir), Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -89,6 +115,8 @@ def build_feature_cache(data_dir, cache_dir, feature_column, label_column):
         start = time.perf_counter()
         arrays = _read_split(source, feature_column, label_column, include_words=split == "test")
         parse_seconds = time.perf_counter() - start
+        # Отдельные .npy можно открыть с mmap_mode="r": повторный запуск
+        # не обязан загружать весь исходный массив признаков в память.
         for key, array in arrays.items():
             np.save(cache_dir / f"{split}_{key}.npy", array, allow_pickle=False)
         manifest["splits"][split] = {
@@ -109,6 +137,11 @@ def load_feature_cache(
     cache_dir, split, prune_ration="no", layers_position="no", context_window=2,
     data_dir=None, feature_column=None, label_column=None,
 ):
+    """Загрузить кэш, применить pruning и построить контекст для запуска.
+
+    При наличии data_dir и имён колонок проверяем, что пользователь не передал
+    кэш от другой выборки. После np.load массивы доступны через memory map.
+    """
     cache_dir = Path(cache_dir)
     manifest = json.loads((cache_dir / "manifest.json").read_text())
     if manifest["version"] != 1 or split not in manifest["splits"]:
@@ -128,6 +161,8 @@ def load_feature_cache(
     }
     x = arrays["x"]
     if prune_ration != "no":
+        # Один удаляемый слой содержит четыре ID экспертов. Срез массива
+        # соответствует _prune_layers исходного препроцессора.
         count = int(prune_ration) * 4
         if count < 0 or count >= x.shape[1]:
             raise ValueError("Invalid prune_ration for cached features")

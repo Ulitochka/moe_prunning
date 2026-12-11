@@ -1,4 +1,8 @@
-"""Compare an experimental MLX tree with a matching small sklearn tree."""
+"""Сравнить MLX лес со sklearn при одинаковых размерах и глубине.
+
+Это сравнение времени и качества, а не проверка равенства моделей: случайные
+выборки и детали поиска порогов у реализаций различаются.
+"""
 
 import argparse
 import json
@@ -16,6 +20,12 @@ from paths_cls.mlx_forest import MLXForestClassifier
 
 
 def split(cache_dir, name, limit, window=2):
+    """Выбрать строки после построения полного контекста исходного split.
+
+    Сначала собираем соседей на всей последовательности, иначе у границы
+    случайной подвыборки признаки токена потеряли бы настоящих соседей.
+    Разные seed для train и test сохраняют независимость подвыборок.
+    """
     raw = np.load(cache_dir / f"{name}_x.npy", mmap_mode="r")
     labels = np.load(cache_dir / f"{name}_y.npy", mmap_mode="r")
     ids = np.load(cache_dir / f"{name}_sample_ids.npy", mmap_mode="r")
@@ -27,6 +37,7 @@ def split(cache_dir, name, limit, window=2):
 
 
 def check_histogram():
+    """Сверить Metal счётчики с NumPy, включая повторы строк bootstrap."""
     rng = np.random.default_rng(7)
     x = rng.integers(0, 8, (103, 7), dtype=np.uint32).astype(np.float32)
     y = rng.integers(0, 4, 103, dtype=np.uint32)
@@ -52,6 +63,8 @@ def main():
     parser.add_argument("--benchmark-gpu-inference", action="store_true")
     parser.add_argument("--compact-model", type=Path)
     args = parser.parse_args()
+    # Проверяем базовую корректность GPU ядра перед каждым замером модели.
+    # Ошибка в атомарных счётчиках сделала бы сравнение скорости бессмысленным.
     check_histogram()
     x_train, y_train = split(args.cache_dir, "train", args.train_rows)
     x_test, y_test = split(args.cache_dir, "test", args.test_rows)
@@ -69,12 +82,16 @@ def main():
     mlx_predict = time.perf_counter() - start
     gpu_inference = None
     if args.benchmark_gpu_inference:
-        mlx_model.predict_proba_gpu(x_test[:1])  # Compile and load the compact model.
+        # Первое предсказание компилирует Metal ядро и создаёт буферы модели;
+        # отдельно измеряем устойчивую скорость на полном test.
+        mlx_model.predict_proba_gpu(x_test[:1])
         start = time.perf_counter()
         gpu_pred = mlx_model.predict_gpu(x_test)
         gpu_predict_seconds = time.perf_counter() - start
         cpu_probs = mlx_model.predict_proba(x_test[:min(5000, len(x_test))])
         gpu_probs = mlx_model.predict_proba_gpu(x_test[:min(5000, len(x_test))])
+        # Вероятности сравниваем с допуском float32, а итоговые классы —
+        # точно на всём test. Это два разных условия корректности.
         np.testing.assert_allclose(cpu_probs, gpu_probs, atol=1e-5, rtol=1e-5)
         np.testing.assert_array_equal(mlx_pred, gpu_pred)
         def median_latency(call):
@@ -100,6 +117,8 @@ def main():
         compact_bytes = None
 
     sklearn_model = RandomForestClassifier(
+        # Совпадают главные настройки эксперимента; sklearn может выбирать
+        # другие bootstrap строки и пороги при том же random_state.
         n_estimators=args.trees, max_depth=args.max_depth, max_features="sqrt",
         min_samples_leaf=1, bootstrap=True, class_weight="balanced",
         random_state=42, n_jobs=-1,
