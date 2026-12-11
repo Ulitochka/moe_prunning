@@ -1,0 +1,318 @@
+{
+  "backend": "sklearn_random_forest",
+  "config": {
+    "random_seed": 42,
+    "data_config": {
+      "feature_column": "topk_expert_ids",
+      "label_column": "word_deprel",
+      "context_window": 2
+    },
+    "pipeline_config": {
+      "use_standard_scaler": false
+    },
+    "model_config": {
+      "model_type": "random_forest",
+      "n_estimators": 100,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "n_jobs": -1,
+      "random_state": 42,
+      "verbose": 1
+    },
+    "metrics_config": {
+      "digits": 4,
+      "zero_division": 0
+    },
+    "output_config": {
+      "model_filename": "random_forest.joblib",
+      "report_filename": "classification_report.txt",
+      "report_json_filename": "classification_report.json",
+      "confusion_matrix_filename": "confusion_matrix_test.png",
+      "predictions_filename": "test_predictions.csv"
+    }
+  },
+  "input": {
+    "train_csv": "/Users/mikhail_d/projects/moe_prunning/experiments/syntax/2026_03_16-04_14_073cb0965b_Qwen_Qwen1.5-MoE-A2.7B/word_routes_train.csv",
+    "test_csv": "/Users/mikhail_d/projects/moe_prunning/experiments/syntax/2026_03_16-04_14_073cb0965b_Qwen_Qwen1.5-MoE-A2.7B/word_routes_test.csv",
+    "train_csv_bytes": 486657109,
+    "test_csv_bytes": 63361723,
+    "train_limit": 50000,
+    "test_limit": 2000,
+    "prune_ration": "no",
+    "layers_position": "no"
+  },
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.11",
+    "numpy": "2.2.6",
+    "sklearn": "1.8.0",
+    "physical_memory_bytes": 34359738368
+  },
+  "data": {
+    "train_rows": 50000,
+    "test_rows": 2000,
+    "feature_dim": 480,
+    "classes": 44,
+    "matrix_bytes": 99840000
+  },
+  "seconds": {
+    "train_load": 5.148892292752862,
+    "test_load": 0.20192883349955082,
+    "train_context": 0.11846937518566847,
+    "test_context": 0.004730874672532082,
+    "fit": 9.04916441719979,
+    "predict_test": 0.03739316575229168,
+    "save_model": 0.6016306662932038,
+    "total": 15.450496417470276
+  },
+  "prediction": {
+    "test_rows_per_second": 53485.70948094781,
+    "single_row_median_ms": 13.598666060715914,
+    "single_row_min_ms": 11.609583161771297,
+    "latency_repeats": 20
+  },
+  "memory": {
+    "peak_rss_bytes": 1982726144
+  },
+  "quality": {
+    "accuracy": 0.56,
+    "macro_f1": 0.31138572567979184,
+    "weighted_f1": 0.5269423115367999,
+    "per_class": {
+      "acl": {
+        "precision": 1.0,
+        "recall": 0.15384615384615385,
+        "f1-score": 0.26666666666666666,
+        "support": 13.0
+      },
+      "acl:relcl": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1-score": 0.3333333333333333,
+        "support": 5.0
+      },
+      "advcl": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "advmod": {
+        "precision": 0.19117647058823528,
+        "recall": 0.23214285714285715,
+        "f1-score": 0.20967741935483872,
+        "support": 56.0
+      },
+      "amod": {
+        "precision": 0.42039800995024873,
+        "recall": 0.65,
+        "f1-score": 0.5105740181268882,
+        "support": 260.0
+      },
+      "appos": {
+        "precision": 0.3888888888888889,
+        "recall": 0.17073170731707318,
+        "f1-score": 0.23728813559322035,
+        "support": 41.0
+      },
+      "aux": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "aux:pass": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 13.0
+      },
+      "case": {
+        "precision": 0.573134328358209,
+        "recall": 0.8458149779735683,
+        "f1-score": 0.6832740213523132,
+        "support": 227.0
+      },
+      "cc": {
+        "precision": 0.8450704225352113,
+        "recall": 0.8955223880597015,
+        "f1-score": 0.8695652173913043,
+        "support": 67.0
+      },
+      "ccomp": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "compound": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "conj": {
+        "precision": 0.6031746031746031,
+        "recall": 0.3917525773195876,
+        "f1-score": 0.475,
+        "support": 97.0
+      },
+      "cop": {
+        "precision": 0.13333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.23529411764705882,
+        "support": 2.0
+      },
+      "csubj": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "det": {
+        "precision": 0.36363636363636365,
+        "recall": 0.125,
+        "f1-score": 0.18604651162790697,
+        "support": 32.0
+      },
+      "fixed": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 10.0
+      },
+      "flat": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "flat:foreign": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 20.0
+      },
+      "flat:name": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "iobj": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "mark": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "nmod": {
+        "precision": 0.4277286135693215,
+        "recall": 0.5410447761194029,
+        "f1-score": 0.47775947281713343,
+        "support": 268.0
+      },
+      "nsubj": {
+        "precision": 0.2602739726027397,
+        "recall": 0.18811881188118812,
+        "f1-score": 0.21839080459770116,
+        "support": 101.0
+      },
+      "nsubj:pass": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 25.0
+      },
+      "nummod": {
+        "precision": 0.8260869565217391,
+        "recall": 0.76,
+        "f1-score": 0.7916666666666666,
+        "support": 50.0
+      },
+      "nummod:gov": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "obj": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 36.0
+      },
+      "obl": {
+        "precision": 0.42028985507246375,
+        "recall": 0.29591836734693877,
+        "f1-score": 0.3473053892215569,
+        "support": 98.0
+      },
+      "obl:agent": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 4.0
+      },
+      "obl:depict": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "obl:tmod": {
+        "precision": 0.7878787878787878,
+        "recall": 0.5416666666666666,
+        "f1-score": 0.6419753086419753,
+        "support": 48.0
+      },
+      "orphan": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "parataxis": {
+        "precision": 0.5,
+        "recall": 0.038461538461538464,
+        "f1-score": 0.07142857142857142,
+        "support": 26.0
+      },
+      "parataxis:discourse": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9565217391304348,
+        "support": 12.0
+      },
+      "punct": {
+        "precision": 0.9502923976608187,
+        "recall": 0.9938837920489296,
+        "f1-score": 0.9715994020926756,
+        "support": 327.0
+      },
+      "root": {
+        "precision": 0.32051282051282054,
+        "recall": 0.22727272727272727,
+        "f1-score": 0.26595744680851063,
+        "support": 110.0
+      },
+      "xcomp": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 16.0
+      }
+    }
+  },
+  "model_path": "/private/tmp/moe_rf_baseline_short.joblib"
+}
