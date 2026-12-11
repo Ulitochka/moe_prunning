@@ -17,6 +17,7 @@ from sklearn.metrics import classification_report
 
 from paths_cls.data_tools.feature_extractor import ContextFeatureExtractor
 from paths_cls.data_tools.preprocessor import ClsPreprocessor
+from paths_cls.data_tools.feature_cache import load_feature_cache
 from paths_cls.models import build_random_forest_pipeline
 
 
@@ -58,6 +59,7 @@ def main():
     parser.add_argument("--prune-ration", default="no")
     parser.add_argument("--layers-position", default="no")
     parser.add_argument("--save-model", type=Path)
+    parser.add_argument("--feature-cache", type=Path)
     parser.add_argument("--latency-repeats", type=int, default=20)
     args = parser.parse_args()
 
@@ -70,18 +72,35 @@ def main():
     total_start = time.perf_counter()
 
     with PeakMemory() as memory:
-        (x_train, y_train, train_rows), train_load = timed(
-            lambda: preprocessor.load_xy_from_csv(
-                str(train_csv), data_cfg.feature_column, data_cfg.label_column, args.train_limit
+        if args.feature_cache:
+            if args.train_limit or args.test_limit:
+                raise ValueError("Row limits cannot be combined with --feature-cache")
+            train, train_load = timed(lambda: load_feature_cache(
+                args.feature_cache, "train", args.prune_ration, args.layers_position,
+                int(data_cfg.context_window), args.data_dir, data_cfg.feature_column,
+                data_cfg.label_column,
+            ))
+            test, test_load = timed(lambda: load_feature_cache(
+                args.feature_cache, "test", args.prune_ration, args.layers_position,
+                int(data_cfg.context_window), args.data_dir, data_cfg.feature_column,
+                data_cfg.label_column,
+            ))
+            x_train, y_train = train["x"], train["y"]
+            x_test, y_test = test["x"], test["y"]
+            train_context = test_context = 0.0  # Included in cache load time.
+        else:
+            (x_train, y_train, train_rows), train_load = timed(
+                lambda: preprocessor.load_xy_from_csv(
+                    str(train_csv), data_cfg.feature_column, data_cfg.label_column, args.train_limit
+                )
             )
-        )
-        (x_test, y_test, test_rows), test_load = timed(
-            lambda: preprocessor.load_xy_from_csv(
-                str(test_csv), data_cfg.feature_column, data_cfg.label_column, args.test_limit
+            (x_test, y_test, test_rows), test_load = timed(
+                lambda: preprocessor.load_xy_from_csv(
+                    str(test_csv), data_cfg.feature_column, data_cfg.label_column, args.test_limit
+                )
             )
-        )
-        x_train, train_context = timed(lambda: extractor.transform(x_train, train_rows))
-        x_test, test_context = timed(lambda: extractor.transform(x_test, test_rows))
+            x_train, train_context = timed(lambda: extractor.transform(x_train, train_rows))
+            x_test, test_context = timed(lambda: extractor.transform(x_test, test_rows))
 
         model = build_random_forest_pipeline(cfg.model_config)
         _, fit_seconds = timed(lambda: model.fit(x_train, y_train))
@@ -112,6 +131,7 @@ def main():
             "test_csv_bytes": test_csv.stat().st_size,
             "train_limit": args.train_limit,
             "test_limit": args.test_limit,
+            "feature_cache": str(args.feature_cache.resolve()) if args.feature_cache else None,
             "prune_ration": args.prune_ration,
             "layers_position": args.layers_position,
         },

@@ -17,6 +17,7 @@ from hydra.experimental import compose, initialize
 from omegaconf import OmegaConf
 from data_tools.preprocessor import ClsPreprocessor
 from data_tools.feature_extractor import ContextFeatureExtractor
+from data_tools.feature_cache import load_feature_cache
 
 try:
     from paths_cls.models import (
@@ -111,6 +112,7 @@ if __name__ == "__main__":
     parser.add_argument("--limit", action="store_true", required=False)
     parser.add_argument("--prune_ration", type=str, required=False, default="no")
     parser.add_argument("--layers_position", type=str, required=False, default="no")
+    parser.add_argument("--feature_cache", type=str, required=False)
     args = parser.parse_args()
 
     initialize(config_path='configs')
@@ -163,14 +165,34 @@ if __name__ == "__main__":
     )
     feature_extractor = ContextFeatureExtractor(context_window=context_window)
 
-    x_train, y_train, train_df = preprocessor.load_xy_from_csv(
-        train_csv, feature_col, label_col, nrows=train_nrows
-    )
-    x_test, y_test, test_df = preprocessor.load_xy_from_csv(
-        test_csv, feature_col, label_col, nrows=test_nrows
-    )
-    x_train = feature_extractor.transform(x_train, train_df)
-    x_test = feature_extractor.transform(x_test, test_df)
+    if args.feature_cache:
+        if args.limit:
+            raise ValueError("--limit and --feature_cache cannot be combined")
+        train = load_feature_cache(
+            args.feature_cache, "train", args.prune_ration, args.layers_position, context_window,
+            data_dir=args.data_path, feature_column=feature_col, label_column=label_col,
+        )
+        test = load_feature_cache(
+            args.feature_cache, "test", args.prune_ration, args.layers_position, context_window,
+            data_dir=args.data_path, feature_column=feature_col, label_column=label_col,
+        )
+        x_train, y_train = train["x"], train["y"]
+        x_test, y_test = test["x"], test["y"]
+        test_df = [
+            {"sample_id": sample_id, "split": "test", "word_idx": word_idx, "word": word}
+            for sample_id, word_idx, word in zip(
+                test["sample_ids"], test["word_indices"], test["words"]
+            )
+        ]
+    else:
+        x_train, y_train, train_df = preprocessor.load_xy_from_csv(
+            train_csv, feature_col, label_col, nrows=train_nrows
+        )
+        x_test, y_test, test_df = preprocessor.load_xy_from_csv(
+            test_csv, feature_col, label_col, nrows=test_nrows
+        )
+        x_train = feature_extractor.transform(x_train, train_df)
+        x_test = feature_extractor.transform(x_test, test_df)
 
     if args.limit:
         logger.info("Limit mode enabled: train=%d test=%d", len(x_train), len(x_test))
