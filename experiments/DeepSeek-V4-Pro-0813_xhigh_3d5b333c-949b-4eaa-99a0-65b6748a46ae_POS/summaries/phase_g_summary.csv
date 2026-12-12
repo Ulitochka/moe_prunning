@@ -1,0 +1,25 @@
+variant,description,feature_dim,accuracy,macro_f1,weighted_f1
+w1_top01,"top1 layers, window1",3,0.5296,0.3851,0.5427
+l0r2_top01,"top1 layers, left0_right2",3,0.5363,0.3933,0.5514
+w1_top02,"top2 layers, window1",6,0.7139,0.5974,0.712
+l0r2_top02,"top2 layers, left0_right2",6,0.7144,0.5876,0.7141
+w1_top03,"top3 layers, window1",9,0.7672,0.6796,0.7635
+l0r2_top03,"top3 layers, left0_right2",9,0.7685,0.6841,0.7654
+w1_top04,"top4 layers, window1",12,0.7795,0.7104,0.775
+l0r2_top04,"top4 layers, left0_right2",12,0.7821,0.71,0.7779
+w1_top05,"top5 layers, window1",15,0.7811,0.7128,0.7759
+l0r2_top05,"top5 layers, left0_right2",15,0.7818,0.7138,0.7769
+w1_top06,"top6 layers, window1",18,0.7893,0.7273,0.7845
+l0r2_top06,"top6 layers, left0_right2",18,0.7898,0.7282,0.7851
+w1_top08,"top8 layers, window1",24,0.7882,0.7353,0.7831
+l0r2_top08,"top8 layers, left0_right2",24,0.7876,0.7333,0.7831
+w1_top10,"top10 layers, window1",30,0.7901,0.7412,0.7847
+l0r2_top10,"top10 layers, left0_right2",30,0.7899,0.7413,0.7853
+w1_top12,"top12 layers, window1",36,0.793,0.7459,0.7876
+l0r2_top12,"top12 layers, left0_right2",36,0.7932,0.7455,0.7884
+w1_top16,"top16 layers, window1",48,0.7882,0.745,0.7816
+l0r2_top16,"top16 layers, left0_right2",48,0.7879,0.743,0.782
+w1_top20,"top20 layers, window1",60,0.8005,0.7632,0.7938
+l0r2_top20,"top20 layers, left0_right2",60,0.7998,0.7577,0.7939
+w1_top24,"top24 layers, window1",72,0.8044,0.7673,0.7979
+l0r2_top24,"top24 layers, left0_right2",72,0.8023,0.7619,0.7964
