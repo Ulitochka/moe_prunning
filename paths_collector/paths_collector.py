@@ -313,8 +313,16 @@ if __name__ == '__main__':
 
     ###### извлекаем маршруты ######
 
-    top_k = int(getattr(model.config, "num_experts_per_tok", 1))
-    num_hidden_layers = int(getattr(model.config, "num_hidden_layers", -1))
+    text_config = getattr(model.config, "text_config", model.config)
+    top_k = int(getattr(text_config, "num_experts_per_tok", model_config.num_experts_per_tok))
+    num_hidden_layers = int(getattr(text_config, "num_hidden_layers", -1))
+    if top_k != int(model_config.num_experts_per_tok):
+        logger.warning(
+            "Config num_experts_per_tok=%s differs from model num_experts_per_tok=%s; using model value",
+            model_config.num_experts_per_tok,
+            top_k,
+        )
+    routing_extractor.top_k = top_k
     batch_size = int(routing_config.get("batch_size", 1))
     file_prefix = str(routing_config.get("file_prefix", "word_routes"))
     output_format = str(routing_config.get("output_format", "csv")).lower()

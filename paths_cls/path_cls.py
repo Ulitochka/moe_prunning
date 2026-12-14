@@ -157,9 +157,11 @@ if __name__ == "__main__":
     train_nrows = 500000 if args.limit else None
     test_nrows = 2000 if args.limit else None
 
+    experts_per_layer = int(data_config.get("experts_per_layer", 8))
     preprocessor = ClsPreprocessor(
         prune_ration=args.prune_ration,
         layers_position=args.layers_position,
+        experts_per_layer=experts_per_layer,
     )
     feature_extractor = ContextFeatureExtractor(context_window=context_window)
 

@@ -4,6 +4,7 @@ data_config:
   feature_column: topk_expert_ids
   label_column: word_deprel
   context_window: 2
+  experts_per_layer: 8
 
 pipeline_config:
   use_standard_scaler: false

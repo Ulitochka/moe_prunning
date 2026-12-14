@@ -19,10 +19,11 @@ class ClsPreprocessor:
         self,
         prune_ration: str = "no",
         layers_position: str = "last",
+        experts_per_layer: int = 8,
     ):
         self.prune_ration = prune_ration
         self.layers_position = layers_position
-        self.experts_per_layer = 4
+        self.experts_per_layer = int(experts_per_layer)
 
     def _prune_layers(self, features):
         """Drop features by layer count when pruning is requested."""
