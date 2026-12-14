@@ -1,0 +1,10 @@
+{
+  "variant": "top2_w1_full",
+  "feature_dim": 144,
+  "fit_sec": 1199.3,
+  "predict_sec": 2.3,
+  "test_accuracy": 0.7915868768467909,
+  "test_macro_f1": 0.5947590804530979,
+  "test_weighted_f1": 0.7874853581468818,
+  "backend": "metal"
+}

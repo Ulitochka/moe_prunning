@@ -1,0 +1,12 @@
+{
+  "phase": "E",
+  "variant": "e4_hash32",
+  "per_token_dim": 32,
+  "feature_dim": 96,
+  "val_accuracy": 0.5607986384957038,
+  "val_macro_f1": 0.32820464809411454,
+  "val_weighted_f1": 0.5459140502922952,
+  "elapsed_sec": 417.3,
+  "fit_subsample": 200000,
+  "backend": "metal"
+}

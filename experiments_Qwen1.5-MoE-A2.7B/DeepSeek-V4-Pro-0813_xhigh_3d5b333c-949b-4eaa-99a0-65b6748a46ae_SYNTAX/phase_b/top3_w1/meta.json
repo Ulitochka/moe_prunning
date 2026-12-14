@@ -1,0 +1,11 @@
+{
+  "phase": "B",
+  "variant": "top3_w1",
+  "feature_dim": 216,
+  "val_accuracy": 0.7421858785438545,
+  "val_macro_f1": 0.5148789705774804,
+  "val_weighted_f1": 0.7351867248681302,
+  "elapsed_sec": 504.6,
+  "fit_subsample": 200000,
+  "backend": "metal"
+}

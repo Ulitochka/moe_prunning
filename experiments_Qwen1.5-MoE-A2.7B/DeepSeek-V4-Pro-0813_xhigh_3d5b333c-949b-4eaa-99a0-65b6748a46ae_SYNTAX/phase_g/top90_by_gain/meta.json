@@ -1,0 +1,10 @@
+{
+  "phase": "G",
+  "variant": "top90_by_gain",
+  "feature_dim": 90,
+  "val_accuracy": 0.731891577767631,
+  "val_macro_f1": 0.514519582167247,
+  "val_weighted_f1": 0.7263371127568121,
+  "elapsed_sec": 301.5,
+  "backend": "metal"
+}

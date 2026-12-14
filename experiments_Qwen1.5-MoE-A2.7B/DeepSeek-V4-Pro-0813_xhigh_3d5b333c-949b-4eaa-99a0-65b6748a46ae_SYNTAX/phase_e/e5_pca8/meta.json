@@ -1,0 +1,12 @@
+{
+  "phase": "E",
+  "variant": "e5_pca8",
+  "per_token_dim": 8,
+  "feature_dim": 24,
+  "val_accuracy": 0.46948653023950854,
+  "val_macro_f1": 0.2314578193195563,
+  "val_weighted_f1": 0.457303133516619,
+  "elapsed_sec": 286.6,
+  "fit_subsample": 200000,
+  "backend": "metal"
+}

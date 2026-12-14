@@ -1,0 +1,7 @@
+{
+  "variant": "champion",
+  "elapsed_sec": 84.9,
+  "feature_dim": 72,
+  "model": "rf_min_samples_leaf_2",
+  "spec": "top1_w1"
+}

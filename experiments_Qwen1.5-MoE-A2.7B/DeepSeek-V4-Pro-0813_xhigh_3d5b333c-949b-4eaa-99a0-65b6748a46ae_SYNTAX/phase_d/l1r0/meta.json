@@ -1,0 +1,13 @@
+{
+  "phase": "D",
+  "variant": "l1r0",
+  "left": 1,
+  "right": 0,
+  "feature_dim": 96,
+  "val_accuracy": 0.5913992777385746,
+  "val_macro_f1": 0.3661690498817618,
+  "val_weighted_f1": 0.5880682442411729,
+  "elapsed_sec": 378.2,
+  "fit_subsample": 200000,
+  "backend": "metal"
+}

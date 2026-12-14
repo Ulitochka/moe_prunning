@@ -1,0 +1,65 @@
+{
+  "train_shape": [
+    1204544,
+    480
+  ],
+  "test_shape": [
+    157706,
+    480
+  ],
+  "logical_cpus": 10,
+  "parameters": {
+    "n_estimators": 100,
+    "criterion": "gini",
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "n_jobs": -1,
+    "random_state": 42,
+    "verbose": 1
+  },
+  "versions": {
+    "mlx-learn": "0.1.10",
+    "mlx": "0.30.0",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.2.6"
+  },
+  "sklearn": {
+    "estimator": "sklearn.ensemble._forest.RandomForestClassifier",
+    "fit_backend": "cpu",
+    "predict_backend": "cpu",
+    "fit_seconds": 208.89478562492877,
+    "first_predict_seconds": 1.6858342913910747,
+    "warm_predict_seconds": [
+      1.3921024166047573,
+      1.3739051669836044,
+      1.3828214593231678
+    ],
+    "warm_predict_median_seconds": 1.3828214593231678,
+    "metrics": {
+      "accuracy": 0.7502187614929046,
+      "macro_f1": 0.702252993623354,
+      "weighted_f1": 0.7364063274576237
+    }
+  },
+  "mlxlearn": {
+    "estimator": "mlxlearn.ensemble._forest.RandomForestClassifier",
+    "fit_backend": "cpu",
+    "predict_backend": "metal",
+    "fit_seconds": 192.45449162553996,
+    "first_predict_seconds": 2.76278212480247,
+    "warm_predict_seconds": [
+      0.4292425839230418,
+      0.42924758326262236,
+      0.43153804261237383
+    ],
+    "warm_predict_median_seconds": 0.42924758326262236,
+    "metrics": {
+      "accuracy": 0.7502187614929046,
+      "macro_f1": 0.702252993623354,
+      "weighted_f1": 0.7364063274576237
+    }
+  }
+}

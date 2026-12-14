@@ -1,0 +1,11 @@
+{
+  "phase": "F",
+  "variant": "top80_by_gain",
+  "feature_dim": 80,
+  "val_accuracy": 0.7167240878336308,
+  "val_macro_f1": 0.49783069216069503,
+  "val_weighted_f1": 0.7106936505396027,
+  "elapsed_sec": 281.1,
+  "fit_subsample": 200000,
+  "backend": "metal"
+}
