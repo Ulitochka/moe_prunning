@@ -1,0 +1,5 @@
+{
+  "variant": "model_grid/rf_depth32",
+  "elapsed_sec": 64.5,
+  "feature_dim": 72
+}

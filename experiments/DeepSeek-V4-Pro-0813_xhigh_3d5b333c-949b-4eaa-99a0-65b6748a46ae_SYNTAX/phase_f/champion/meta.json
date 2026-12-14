@@ -1,0 +1,12 @@
+{
+  "phase": "F",
+  "variant": "champion",
+  "base": "top120_by_gain",
+  "feature_dim": 120,
+  "test_accuracy": 0.791720036016385,
+  "test_macro_f1": 0.5961029303538988,
+  "test_weighted_f1": 0.7879809318774382,
+  "fit_sec": 1058.8,
+  "predict_sec": 2.3,
+  "backend": "metal"
+}

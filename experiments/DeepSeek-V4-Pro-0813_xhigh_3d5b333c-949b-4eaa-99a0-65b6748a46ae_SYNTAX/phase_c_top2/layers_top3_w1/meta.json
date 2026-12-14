@@ -1,0 +1,17 @@
+{
+  "phase": "C2",
+  "variant": "layers_top3_w1",
+  "k": 2,
+  "layers": [
+    22,
+    19,
+    16
+  ],
+  "feature_dim": 18,
+  "val_accuracy": 0.5840770412187124,
+  "val_macro_f1": 0.36799031633119506,
+  "val_weighted_f1": 0.5801184254654803,
+  "elapsed_sec": 215.2,
+  "fit_subsample": 200000,
+  "backend": "metal"
+}
