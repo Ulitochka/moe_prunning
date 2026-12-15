@@ -261,7 +261,7 @@ if __name__ == '__main__':
         sys.exit(0)
 
     use_cpu_offload = bool(model_config.get("cpu_offload", False))
-    model_load_kwargs = {"trust_remote_code": True, "token": hf_token, "torch_dtype": model_config.dtype}
+    model_load_kwargs = {"trust_remote_code": True, "token": hf_token, "dtype": model_config.dtype}
     if use_cpu_offload:
         model_load_kwargs["device_map"] = "auto"
         model_load_kwargs["low_cpu_mem_usage"] = True
