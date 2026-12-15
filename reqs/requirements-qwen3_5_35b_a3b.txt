@@ -1,6 +1,6 @@
 # Dependencies for the Qwen3.5-35B-A3B routing-collection experiment.
 #
-# Intended for a fresh CUDA-capable environment (Python 3.12):
+# Intended for a fresh CUDA-capable environment (Python 3.13):
 #   python -m venv .venv
 #   pip install -r reqs/requirements-qwen3_5_35b_a3b.txt
 
@@ -15,6 +15,14 @@ peft>=0.22.0
 safetensors>=0.4.3
 datasets==4.7.0
 huggingface-hub==1.7.1
+
+# Fast path for Qwen3.5-35B-A3B on CUDA (optional, removes torch fallback warning)
+# Colab / notebook:
+#   !pip install flash-linear-attention[cuda] --extra-index-url https://download.pytorch.org/whl/cu128
+#   !pip install "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0%2Bcu12torch2.10cxx11abiTRUE-cp313-cp313-linux_x86_64.whl"
+--extra-index-url https://download.pytorch.org/whl/cu128
+flash-linear-attention[cuda]
+causal_conv1d @ https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0%2Bcu12torch2.10cxx11abiTRUE-cp313-cp313-linux_x86_64.whl
 
 # Pipeline dependencies
 hydra-core==1.3.2
