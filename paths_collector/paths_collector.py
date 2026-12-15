@@ -414,7 +414,9 @@ if __name__ == '__main__':
                 # Считаем токен валидным только если top-k эксперты на каждом слое
                 # лежит в диапазоне `[0, num_experts - 1]`.
                 # Это быстрый sanity-check на корректность декодирования роутинга.
-                valid_tokens += int(in_range_mask.all(dim=-1).all(dim=-1).sum().item())
+                token_route_valid = in_range_mask.all(dim=-1).all(dim=-1)
+                token_route_valid = token_route_valid.to(attention_mask.device) & attention_mask.bool()
+                valid_tokens += int(token_route_valid.sum().item())
                 total_considered_tokens += int(attention_mask.sum().item())
 
                 current_batch_size = int(input_ids.shape[0])
