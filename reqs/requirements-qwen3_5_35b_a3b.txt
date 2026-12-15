@@ -6,6 +6,7 @@
 
 # Core ML stack (versions match reqs/requirements-dev.txt lock)
 torch==2.10.0
+torchvision==0.25.0
 transformers==5.3.0
 tokenizers==0.22.2
 accelerate==1.13.0
