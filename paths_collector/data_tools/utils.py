@@ -36,6 +36,11 @@ def collect_moe_layer_expert_counts(model: Any) -> List[int]:
     seen_module_ids: Set[int] = set()
 
     for module_name, module in model.named_modules():
+        # Пропускаем корневой модуль: у Qwen3.5 MoE у него есть служебный
+        # атрибут `num_experts`, но это не отдельный MoE-слой.
+        if module is model or module_name == "":
+            continue
+
         # Не считаем контейнеры вида "...experts" как отдельные MoE-слои.
         if module_name.endswith(".experts") or ".experts." in module_name:
             continue
