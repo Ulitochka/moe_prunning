@@ -18,9 +18,7 @@ from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer,
     BitsAndBytesConfig,
-    DataCollatorWithPadding,
-    TrainingArguments,
-    Trainer
+    DataCollatorWithPadding
 )
 from hydra.experimental import compose, initialize
 from omegaconf import OmegaConf
@@ -128,39 +126,6 @@ def setup_logging(log_path: str) -> logging.Logger:
         sys.stderr = TeeLogger(log_file, sys.stderr)
     
     return logger
-
-
-def build_training_arguments(
-    train_cfg: Dict[str, Any],
-    optim_cfg: Dict[str, Any],
-    output_dir: str,
-    logging_dir: str,
-    run_name: str,
-) -> TrainingArguments:
-    args = TrainingArguments(output_dir=output_dir)
-
-    key_remap = {
-        "eval_strategy": "evaluation_strategy",
-        "scheduler": "lr_scheduler_type",
-    }
-    skip_keys = {"use_cache", "beta"}
-
-    for cfg_name, cfg in (("train_config", train_cfg), ("optimizer_config", optim_cfg)):
-        for raw_key, raw_value in cfg.items():
-            key = key_remap.get(raw_key, raw_key)
-            if key in skip_keys:
-                continue
-            value = OmegaConf.to_container(raw_value, resolve=True) if OmegaConf.is_config(raw_value) else raw_value
-            if hasattr(args, key):
-                setattr(args, key, value)
-                print(f"Установлено: from {cfg_name} {key} = {value}")
-            else:
-                print(f"Пропущено: from {cfg_name} {key} — не найдено в TrainingArguments")
-
-    setattr(args, "output_dir", output_dir)
-    setattr(args, "logging_dir", logging_dir)
-    setattr(args, "run_name", run_name)
-    return args
 
 
 if __name__ == '__main__':
@@ -295,14 +260,22 @@ if __name__ == '__main__':
         logger.info("Routing collection is disabled in config (routing_config.enabled=False)")
         sys.exit(0)
 
+    use_cpu_offload = bool(model_config.get("cpu_offload", False))
     model_load_kwargs = {"trust_remote_code": True, "token": hf_token, "torch_dtype": model_config.dtype}
+    if use_cpu_offload:
+        model_load_kwargs["device_map"] = "auto"
+        model_load_kwargs["low_cpu_mem_usage"] = True
 
     model = AutoModelForCausalLM.from_pretrained(
         model_config.target_model,
         **model_load_kwargs)
-    model.to(device)
+    if not use_cpu_offload:
+        model.to(device)
     model.eval()
-    logger.info("Model loaded and switched to eval mode")
+    logger.info(
+        "Model loaded and switched to eval mode (cpu_offload=%s)",
+        use_cpu_offload,
+    )
 
     experts_per_layer = collect_moe_layer_expert_counts(model)
     if experts_per_layer:
@@ -390,8 +363,12 @@ if __name__ == '__main__':
                 dynamic_ncols=True,
                 leave=False,
             ):
-                input_ids = batch_tensor["input_ids"].to(device)
-                attention_mask = batch_tensor["attention_mask"].to(device)
+                if use_cpu_offload:
+                    input_ids = batch_tensor["input_ids"]
+                    attention_mask = batch_tensor["attention_mask"]
+                else:
+                    input_ids = batch_tensor["input_ids"].to(device)
+                    attention_mask = batch_tensor["attention_mask"].to(device)
 
                 with torch.no_grad():
                     outputs = model(

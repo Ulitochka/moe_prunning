@@ -132,8 +132,10 @@ class TopKRoutingExtractor:
                 num_experts = int(layer_logits.shape[-1])
 
             layer_ids, layer_scores = self._extract_layer_topk(layer_logits)
-            per_layer_ids.append(layer_ids)
-            per_layer_scores.append(layer_scores)
+            # With `device_map="auto"` different MoE layers may live on GPU and CPU;
+            # stack therefore needs a common device. Indices/scores are small.
+            per_layer_ids.append(layer_ids.cpu())
+            per_layer_scores.append(layer_scores.cpu())
 
         expert_ids = torch.stack(per_layer_ids, dim=2)        # [B, S, L, K]
         expert_scores = torch.stack(per_layer_scores, dim=2)  # [B, S, L, K]
