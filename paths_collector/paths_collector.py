@@ -132,6 +132,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--experiment_path', type=str, required=True)
     parser.add_argument('--limit', action='store_true', required=False)
+    parser.add_argument('--start_example', type=int, default=0, required=False)
     parser.add_argument('--config_id', type=str, required=True)
     args = parser.parse_args()
 
@@ -206,6 +207,20 @@ if __name__ == '__main__':
 
     # Load UD Russian Syntagrus dataset (always train + test)
     train_dataset, test_dataset = load_syntagrus_splits(hf_token=hf_token)
+
+    if args.start_example > 0:
+        if args.start_example >= len(train_dataset):
+            logger.warning(
+                "start_example=%d >= train size=%d; train split will be empty",
+                args.start_example,
+                len(train_dataset),
+            )
+        train_dataset = train_dataset.select(range(args.start_example, len(train_dataset)))
+        logger.info(
+            "Resume slice enabled: train starts from sample %d, remaining train=%d",
+            args.start_example,
+            len(train_dataset),
+        )
 
     if args.limit:
         train_limit = min(100, len(train_dataset))
@@ -307,6 +322,12 @@ if __name__ == '__main__':
 
     scanned_moe_layers = len(experts_per_layer) if experts_per_layer else 0
 
+    try:
+        input_device = model.get_input_embeddings().weight.device
+    except Exception:
+        input_device = next(model.parameters()).device
+    logger.info("Routing input tensors will be moved to %s", input_device)
+
     for split_name in [("train", train_dataset), ("test", test_dataset)]:
         total_words = 0
         valid_tokens = 0
@@ -363,12 +384,8 @@ if __name__ == '__main__':
                 dynamic_ncols=True,
                 leave=False,
             ):
-                if use_cpu_offload:
-                    input_ids = batch_tensor["input_ids"]
-                    attention_mask = batch_tensor["attention_mask"]
-                else:
-                    input_ids = batch_tensor["input_ids"].to(device)
-                    attention_mask = batch_tensor["attention_mask"].to(device)
+                input_ids = batch_tensor["input_ids"].to(input_device)
+                attention_mask = batch_tensor["attention_mask"].to(input_device)
 
                 with torch.no_grad():
                     outputs = model(
