@@ -7,4 +7,4 @@ PIPELINE_PATH=`realpath "${SCRIPT_PATH}"/`
 PYTHONPATH="${PIPELINE_PATH}"/../ python "${PIPELINE_PATH}"/paths_collector/paths_collector.py \
     --experiment_path "${PIPELINE_PATH}"/experiments/qwen3_5_35b_a3b/ \
     --config_id qwen3_5_35b_a3b \
-    --limit
+     --start_example 32256

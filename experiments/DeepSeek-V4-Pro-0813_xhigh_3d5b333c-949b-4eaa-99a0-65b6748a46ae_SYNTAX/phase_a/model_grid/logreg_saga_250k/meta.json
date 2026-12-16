@@ -1,6 +1,0 @@
-{
-  "variant": "model_grid/logreg_saga_250k",
-  "elapsed_sec": 133.6,
-  "feature_dim": 72,
-  "train_rows": 250000
-}
