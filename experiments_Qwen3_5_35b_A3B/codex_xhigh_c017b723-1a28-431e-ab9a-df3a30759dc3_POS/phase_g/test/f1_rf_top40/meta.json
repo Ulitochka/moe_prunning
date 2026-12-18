@@ -1,0 +1,13 @@
+{
+  "phase": "G_test",
+  "variant": "f1_rf_top40",
+  "feature_dim": 40,
+  "window": 2,
+  "test_accuracy": 0.7518293533537088,
+  "test_macro_f1": 0.7003938755544461,
+  "test_weighted_f1": 0.7369680845629993,
+  "elapsed_sec": 8.8,
+  "train_rows": 200000,
+  "test_rows": 157706,
+  "note": "top-40 features by RF importance"
+}

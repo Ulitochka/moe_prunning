@@ -1,0 +1,12 @@
+{
+  "phase": "F",
+  "variant": "f1_rf_top300",
+  "feature_dim": 300,
+  "window": 2,
+  "val_accuracy": 0.7278070648790005,
+  "val_macro_f1": 0.6489481796092278,
+  "val_weighted_f1": 0.7076912040191783,
+  "elapsed_sec": 24.1,
+  "fit_rows": 200000,
+  "val_rows": 120455
+}

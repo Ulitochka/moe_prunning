@@ -1,0 +1,13 @@
+{
+  "phase": "D",
+  "variant": "window0",
+  "left": 0,
+  "right": 0,
+  "feature_dim": 40,
+  "val_accuracy": 0.712290897015483,
+  "val_macro_f1": 0.6312831690589382,
+  "val_weighted_f1": 0.6917133277608728,
+  "elapsed_sec": 6.8,
+  "fit_rows": 200000,
+  "val_rows": 120455
+}

@@ -1,0 +1,13 @@
+{
+  "phase": "A1",
+  "variant": "layer_36",
+  "layer": 37,
+  "feature_dim": 40,
+  "window": 2,
+  "val_accuracy": 0.5575194055871487,
+  "val_macro_f1": 0.36577843131151433,
+  "val_weighted_f1": 0.5126501704481171,
+  "elapsed_sec": 8.9,
+  "fit_rows": 200000,
+  "val_rows": 120455
+}

@@ -1,0 +1,11 @@
+{
+  "phase": "G_fulltrain",
+  "variant": "f1_rf_top40_fulltrain",
+  "feature_dim": 40,
+  "test_accuracy": 0.8006353594663488,
+  "test_macro_f1": 0.7791974511908981,
+  "test_weighted_f1": 0.7925973788154608,
+  "elapsed_sec": 50.1,
+  "train_rows": 1204544,
+  "test_rows": 157706
+}

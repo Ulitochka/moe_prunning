@@ -1,0 +1,12 @@
+{
+  "phase": "E",
+  "variant": "e5_pca8",
+  "feature_dim": 40,
+  "window": 2,
+  "val_accuracy": 0.5526877257066954,
+  "val_macro_f1": 0.3260143953095335,
+  "val_weighted_f1": 0.5096488376438714,
+  "elapsed_sec": 19.4,
+  "fit_rows": 200000,
+  "val_rows": 120455
+}

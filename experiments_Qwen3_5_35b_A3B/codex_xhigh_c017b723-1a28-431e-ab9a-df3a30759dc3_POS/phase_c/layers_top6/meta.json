@@ -1,0 +1,20 @@
+{
+  "phase": "C",
+  "variant": "layers_top6",
+  "feature_dim": 144,
+  "window": 1,
+  "layers_1based": [
+    34,
+    33,
+    35,
+    1,
+    5,
+    40
+  ],
+  "val_accuracy": 0.6972977460462413,
+  "val_macro_f1": 0.5937559268374988,
+  "val_weighted_f1": 0.6706511868813768,
+  "elapsed_sec": 18.6,
+  "fit_rows": 200000,
+  "val_rows": 120455
+}

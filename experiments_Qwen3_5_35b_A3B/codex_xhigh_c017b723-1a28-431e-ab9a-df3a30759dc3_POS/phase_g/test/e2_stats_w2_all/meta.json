@@ -1,0 +1,13 @@
+{
+  "phase": "G_test",
+  "variant": "e2_stats_w2_all",
+  "feature_dim": 800,
+  "window": 2,
+  "test_accuracy": 0.7472956006746732,
+  "test_macro_f1": 0.6585753743245149,
+  "test_weighted_f1": 0.7280575088054394,
+  "elapsed_sec": 49.7,
+  "train_rows": 200000,
+  "test_rows": 157706,
+  "note": "layer stats (sum/min/max/mean) x window2"
+}

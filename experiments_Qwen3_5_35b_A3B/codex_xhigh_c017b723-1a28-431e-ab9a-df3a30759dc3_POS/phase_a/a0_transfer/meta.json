@@ -1,0 +1,29 @@
+{
+  "phase": "A0",
+  "variant": "top1_w1",
+  "feature_dim": 120,
+  "window": 1,
+  "val_accuracy": 0.7362417500311319,
+  "val_macro_f1": 0.6727189511507249,
+  "val_weighted_f1": 0.721211505295443,
+  "test_accuracy": 0.7345884113476976,
+  "test_macro_f1": 0.6581619060086671,
+  "test_weighted_f1": 0.7194629000902883,
+  "elapsed_sec": 24.4,
+  "fit_rows": 200000,
+  "val_rows": 120455,
+  "test_rows": 157706,
+  "model": "RandomForestClassifier",
+  "rf_kwargs": {
+    "n_estimators": 100,
+    "criterion": "gini",
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "n_jobs": -1,
+    "random_state": 42,
+    "verbose": 0
+  }
+}

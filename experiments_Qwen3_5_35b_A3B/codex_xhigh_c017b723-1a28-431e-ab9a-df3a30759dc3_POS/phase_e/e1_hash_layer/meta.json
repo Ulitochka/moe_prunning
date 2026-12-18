@@ -1,0 +1,12 @@
+{
+  "phase": "E",
+  "variant": "e1_hash_layer",
+  "feature_dim": 200,
+  "window": 2,
+  "val_accuracy": 0.45682620065584656,
+  "val_macro_f1": 0.23587410476767245,
+  "val_weighted_f1": 0.40060718438618004,
+  "elapsed_sec": 46.3,
+  "fit_rows": 200000,
+  "val_rows": 120455
+}

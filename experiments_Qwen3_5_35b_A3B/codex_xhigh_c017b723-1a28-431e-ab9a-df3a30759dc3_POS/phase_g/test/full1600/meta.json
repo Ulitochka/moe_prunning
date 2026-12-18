@@ -1,0 +1,13 @@
+{
+  "phase": "G_test",
+  "variant": "full1600",
+  "feature_dim": 1600,
+  "window": 2,
+  "test_accuracy": 0.6737473526688902,
+  "test_macro_f1": 0.5369422767006813,
+  "test_weighted_f1": 0.642679945227652,
+  "elapsed_sec": 68.3,
+  "train_rows": 200000,
+  "test_rows": 157706,
+  "note": "raw top-8 x window2, fit 200k"
+}
