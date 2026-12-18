@@ -13,12 +13,12 @@
 
 - Задача POS требует метку `word_upos` (17 классов).
 - Текущий запуск `/Users/mikhail_d/projects/moe_prunning/experiments_Qwen3_5_35b_A3B/pos/2026_12_16-04_04_5528e3bbd3_Qwen_Qwen3.5-35B-A3B/` полный по объёму, но не подходит по метке:
-  - объём корректный: train = 69 631 примеров / 1 274 174 слова, test = 8 800 / 166 505;
+  - объём корректный: train = 69 631 примеров / 1 204 544 слова, test = 8 800 / 157 706;
   - конфиг содержит `data_config.token_class_field: deprel` и `routing_config.label_column: word_deprel`, поэтому в CSV лежит `word_deprel` (49 классов), а не `word_upos`.
 - Перед фазами A–G нужно пересобрать полный POS-набор:
   - конфиг с `data_config.token_class_field: upos` и `routing_config.label_column: word_upos` (например `paths_collector/configs/qwen3_5_35b_a3b_pos.yaml`);
   - `--start_example 0`;
-  - ожидаемый объём: train = 69 631 примеров / 1 274 174 слова, test = 8 800 / 166 505.
+  - ожидаемый объём: train = 69 631 примеров / 1 204 544 слова, test = 8 800 / 157 706.
 - Все фазы ниже работают только с собранным CSV (slicing), без повторного прогона модели.
 
 ## 1. Цель
@@ -44,7 +44,7 @@
 
 ## 3. Данные и ограничения
 
-- Полный набор: train = 69 631 пример / 1 274 174 слова, test = 8 800 / 166 505
+- Полный набор: train = 69 631 пример / 1 204 544 слова, test = 8 800 / 157 706
   (UD Russian SynTagRus).
 - Признак `topk_expert_ids`: 40 routed-слоёв x top-8 экспертов = 320 чисел на слово.
   Эксперты `0..255`, отсортированы по вероятности (поэтому top-1..k = срез первых элементов).
