@@ -1,0 +1,16 @@
+{
+  "phase": "G_test",
+  "variant": "e2_stats_w1_all",
+  "feature_dim": 480,
+  "window": 1,
+  "test_accuracy": 0.7611187906611036,
+  "test_macro_f1": 0.5042061585752599,
+  "test_weighted_f1": 0.7530338166733701,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 915.9,
+  "train_rows": 200002,
+  "test_rows": 157706,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "compressed E representation"
+}

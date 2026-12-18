@@ -1,0 +1,22 @@
+{
+  "phase": "A3",
+  "decision": "full1600 is the improved baseline",
+  "reason": "top-N by gain up to 240 does not match full1600 validation quality",
+  "baseline_variant": "full1600",
+  "feature_dim": 1600,
+  "val_accuracy": 0.7499398115478809,
+  "val_macro_f1": 0.5000091922284766,
+  "val_weighted_f1": 0.739766096800984,
+  "classifier": "XGBoost metal",
+  "champion_params": {
+    "n_estimators": 362,
+    "learning_rate": 0.12895996591928752,
+    "max_depth": 12,
+    "min_child_weight": 14,
+    "subsample": 0.9975999943243773,
+    "colsample_bytree": 0.6197760004937094,
+    "reg_lambda": 0.0015029519357500516,
+    "reg_alpha": 0.16976903458606804
+  },
+  "note": "Phases B-G compare compressed representations against this full1600 validation baseline."
+}

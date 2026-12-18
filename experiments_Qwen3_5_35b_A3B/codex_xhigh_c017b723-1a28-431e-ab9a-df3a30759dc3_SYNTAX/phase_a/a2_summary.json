@@ -1,0 +1,56 @@
+{
+  "phase": "A2",
+  "best": {
+    "top_n": 240,
+    "feature_dim": 240,
+    "val_accuracy": 0.7412892781536673,
+    "val_macro_f1": 0.503616397997831,
+    "val_weighted_f1": 0.7330220767059338,
+    "elapsed_sec": 638.2
+  },
+  "all": [
+    {
+      "top_n": 80,
+      "feature_dim": 80,
+      "val_accuracy": 0.711444107758084,
+      "val_macro_f1": 0.4826659237645902,
+      "val_weighted_f1": 0.702962382078724,
+      "elapsed_sec": 289.3
+    },
+    {
+      "top_n": 120,
+      "feature_dim": 120,
+      "val_accuracy": 0.7234485907600349,
+      "val_macro_f1": 0.4928797048578848,
+      "val_weighted_f1": 0.71535970259426,
+      "elapsed_sec": 460.5
+    },
+    {
+      "top_n": 160,
+      "feature_dim": 160,
+      "val_accuracy": 0.7283715910505998,
+      "val_macro_f1": 0.49523439438421174,
+      "val_weighted_f1": 0.7202096658553359,
+      "elapsed_sec": 443.7
+    },
+    {
+      "top_n": 200,
+      "feature_dim": 200,
+      "val_accuracy": 0.7350545846996803,
+      "val_macro_f1": 0.4977649534693018,
+      "val_weighted_f1": 0.7267611576448858,
+      "elapsed_sec": 414.1
+    },
+    {
+      "top_n": 240,
+      "feature_dim": 240,
+      "val_accuracy": 0.7412892781536673,
+      "val_macro_f1": 0.503616397997831,
+      "val_weighted_f1": 0.7330220767059338,
+      "elapsed_sec": 638.2
+    }
+  ],
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "xgboost_version": "0.1.0"
+}

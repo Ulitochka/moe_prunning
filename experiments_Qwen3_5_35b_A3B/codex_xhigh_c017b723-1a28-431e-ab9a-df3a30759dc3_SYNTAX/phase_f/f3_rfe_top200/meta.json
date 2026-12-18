@@ -1,0 +1,14 @@
+{
+  "phase": "F",
+  "variant": "f3_rfe_top200",
+  "method": "rfe_xgb",
+  "feature_dim": 200,
+  "val_accuracy": 0.744850774148022,
+  "val_macro_f1": 0.5206453285484197,
+  "val_weighted_f1": 0.7373114625093973,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 685.9,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "RFE step to 200 features"
+}

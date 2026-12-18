@@ -1,0 +1,64 @@
+{
+  "phase": "B",
+  "baseline_acc": 0.7499398115478809,
+  "baseline_weighted_f1": 0.739766096800984,
+  "rows": [
+    {
+      "variant": "top1",
+      "top_k": 1,
+      "feature_dim": 200,
+      "val_accuracy": 0.7450334149682454,
+      "val_macro_f1": 0.5199714560079297,
+      "val_weighted_f1": 0.7376211653347426,
+      "elapsed_sec": 537.2
+    },
+    {
+      "variant": "top2",
+      "top_k": 2,
+      "feature_dim": 400,
+      "val_accuracy": 0.7523390477771782,
+      "val_macro_f1": 0.5210246746210516,
+      "val_weighted_f1": 0.7440753387822262,
+      "elapsed_sec": 703.5
+    },
+    {
+      "variant": "top3",
+      "top_k": 3,
+      "feature_dim": 600,
+      "val_accuracy": 0.7540741355692997,
+      "val_macro_f1": 0.5168503268718668,
+      "val_weighted_f1": 0.7451300398675845,
+      "elapsed_sec": 984.9
+    },
+    {
+      "variant": "top4",
+      "top_k": 4,
+      "feature_dim": 800,
+      "val_accuracy": 0.7528039516832012,
+      "val_macro_f1": 0.5163422438621426,
+      "val_weighted_f1": 0.7436466036792168,
+      "elapsed_sec": 1261.6
+    },
+    {
+      "variant": "top6",
+      "top_k": 6,
+      "feature_dim": 1200,
+      "val_accuracy": 0.7514673529533851,
+      "val_macro_f1": 0.507368029530956,
+      "val_weighted_f1": 0.7418309190495561,
+      "elapsed_sec": 1780.3
+    }
+  ],
+  "chosen_minimal": {
+    "variant": "top1",
+    "top_k": 1,
+    "feature_dim": 200,
+    "val_accuracy": 0.7450334149682454,
+    "val_macro_f1": 0.5199714560079297,
+    "val_weighted_f1": 0.7376211653347426,
+    "elapsed_sec": 537.2
+  },
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "xgboost_version": "0.1.0"
+}

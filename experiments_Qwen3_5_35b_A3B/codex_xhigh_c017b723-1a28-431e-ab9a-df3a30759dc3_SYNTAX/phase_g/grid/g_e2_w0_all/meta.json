@@ -1,0 +1,13 @@
+{
+  "phase": "G",
+  "variant": "g_e2_w0_all",
+  "feature_dim": 160,
+  "window": 0,
+  "val_accuracy": 0.6123282553650741,
+  "val_macro_f1": 0.39096376976498426,
+  "val_weighted_f1": 0.6079711189331568,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 554.1,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max"
+}

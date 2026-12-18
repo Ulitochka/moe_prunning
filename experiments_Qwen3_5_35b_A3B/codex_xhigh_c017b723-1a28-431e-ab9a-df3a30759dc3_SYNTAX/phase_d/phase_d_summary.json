@@ -1,0 +1,58 @@
+{
+  "phase": "D",
+  "baseline_variant": "top1_window2",
+  "baseline_acc": 0.7450334149682454,
+  "baseline_weighted_f1": 0.7376211653347426,
+  "rows": [
+    {
+      "variant": "window0",
+      "left": 0,
+      "right": 0,
+      "feature_dim": 40,
+      "val_accuracy": 0.5981901955086962,
+      "val_macro_f1": 0.3689098196670206,
+      "val_weighted_f1": 0.5967616590794516,
+      "elapsed_sec": 318.0
+    },
+    {
+      "variant": "window1",
+      "left": 1,
+      "right": 1,
+      "feature_dim": 120,
+      "val_accuracy": 0.7413473911419202,
+      "val_macro_f1": 0.51727976722427,
+      "val_weighted_f1": 0.7345783948253156,
+      "elapsed_sec": 412.5
+    },
+    {
+      "variant": "left0_right2",
+      "left": 0,
+      "right": 2,
+      "feature_dim": 120,
+      "val_accuracy": 0.7176704993566062,
+      "val_macro_f1": 0.49435999024892274,
+      "val_weighted_f1": 0.7091708564236816,
+      "elapsed_sec": 492.8
+    },
+    {
+      "variant": "left2_right0",
+      "left": 2,
+      "right": 0,
+      "feature_dim": 120,
+      "val_accuracy": 0.6274210285998921,
+      "val_macro_f1": 0.3971294507955963,
+      "val_weighted_f1": 0.6233969443438147,
+      "elapsed_sec": 360.9
+    }
+  ],
+  "chosen_minimal": {
+    "variant": "window1",
+    "left": 1,
+    "right": 1,
+    "feature_dim": 120,
+    "val_accuracy": 0.7413473911419202,
+    "val_macro_f1": 0.51727976722427,
+    "val_weighted_f1": 0.7345783948253156,
+    "elapsed_sec": 412.5
+  }
+}

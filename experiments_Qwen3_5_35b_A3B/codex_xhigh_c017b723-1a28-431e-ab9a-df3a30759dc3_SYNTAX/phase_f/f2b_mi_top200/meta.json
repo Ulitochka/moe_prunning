@@ -1,0 +1,14 @@
+{
+  "phase": "F",
+  "variant": "f2b_mi_top200",
+  "method": "mutual_info",
+  "feature_dim": 200,
+  "val_accuracy": 0.7330621393881532,
+  "val_macro_f1": 0.4903409901430675,
+  "val_weighted_f1": 0.7234010857527597,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 943.1,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "MI top-200 on 20000 subsample"
+}

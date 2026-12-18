@@ -1,0 +1,16 @@
+{
+  "phase": "C",
+  "variant": "layers_top2",
+  "top_k": 1,
+  "layers": [
+    34,
+    30
+  ],
+  "feature_dim": 10,
+  "val_accuracy": 0.3822755385828733,
+  "val_macro_f1": 0.19191249810053512,
+  "val_weighted_f1": 0.40593480718279407,
+  "elapsed_sec": 171.2,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max"
+}

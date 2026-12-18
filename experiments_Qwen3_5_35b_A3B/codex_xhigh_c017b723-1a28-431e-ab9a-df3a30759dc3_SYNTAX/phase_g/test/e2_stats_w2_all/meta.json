@@ -1,0 +1,16 @@
+{
+  "phase": "G_test",
+  "variant": "e2_stats_w2_all",
+  "feature_dim": 800,
+  "window": 2,
+  "test_accuracy": 0.766571975701622,
+  "test_macro_f1": 0.5024769183752512,
+  "test_weighted_f1": 0.7584043648569794,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 1203.8,
+  "train_rows": 200002,
+  "test_rows": 157706,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "phase E champion (sum/min/max/mean of top-8 per layer)"
+}

@@ -1,0 +1,14 @@
+{
+  "phase": "F",
+  "variant": "f2_anova_top120",
+  "method": "anova_f",
+  "feature_dim": 120,
+  "val_accuracy": 0.689759661284297,
+  "val_macro_f1": 0.434857912189371,
+  "val_weighted_f1": 0.677765634122787,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 1395.9,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "ANOVA top-120"
+}

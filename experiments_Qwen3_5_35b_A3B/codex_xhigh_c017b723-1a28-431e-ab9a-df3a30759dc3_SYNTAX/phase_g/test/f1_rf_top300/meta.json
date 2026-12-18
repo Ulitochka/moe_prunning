@@ -1,0 +1,16 @@
+{
+  "phase": "G_test",
+  "variant": "f1_rf_top300",
+  "feature_dim": 300,
+  "window": 2,
+  "test_accuracy": 0.7463064182719744,
+  "test_macro_f1": 0.4846335490961091,
+  "test_weighted_f1": 0.7376862243358581,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 616.0,
+  "train_rows": 200002,
+  "test_rows": 157706,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "phase F minimal feature subset"
+}

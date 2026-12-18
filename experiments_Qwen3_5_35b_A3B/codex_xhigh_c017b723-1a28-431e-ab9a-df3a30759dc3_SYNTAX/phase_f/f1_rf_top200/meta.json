@@ -1,0 +1,14 @@
+{
+  "phase": "F",
+  "variant": "f1_rf_top200",
+  "method": "rf_importance",
+  "feature_dim": 200,
+  "val_accuracy": 0.7354032626291976,
+  "val_macro_f1": 0.5023991370063845,
+  "val_weighted_f1": 0.7265246786280816,
+  "min_rare_recall": 0.0,
+  "elapsed_sec": 545.2,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max",
+  "note": "RF top-200 by importance"
+}

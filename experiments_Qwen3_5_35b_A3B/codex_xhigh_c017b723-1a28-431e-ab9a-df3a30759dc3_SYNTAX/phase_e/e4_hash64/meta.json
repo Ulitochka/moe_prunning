@@ -1,0 +1,12 @@
+{
+  "phase": "E",
+  "variant": "e4_hash64",
+  "feature_dim": 320,
+  "per_word_dim": 64,
+  "val_accuracy": 0.4001743389647586,
+  "val_macro_f1": 0.16956436434202937,
+  "val_weighted_f1": 0.37740208099084066,
+  "elapsed_sec": 674.5,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max"
+}

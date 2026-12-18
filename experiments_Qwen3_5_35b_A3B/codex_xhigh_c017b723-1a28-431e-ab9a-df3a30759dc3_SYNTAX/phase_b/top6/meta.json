@@ -1,0 +1,12 @@
+{
+  "phase": "B",
+  "variant": "top6",
+  "feature_dim": 1200,
+  "raw_dim": 240,
+  "val_accuracy": 0.7514673529533851,
+  "val_macro_f1": 0.507368029530956,
+  "val_weighted_f1": 0.7418309190495561,
+  "elapsed_sec": 1780.3,
+  "backend": "metal",
+  "metal_device": "Apple M1 Max"
+}
